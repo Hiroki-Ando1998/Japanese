@@ -1,1 +1,52 @@
+\documentclass[10pt]{ltjsarticle} % 日本語用の標準クラス（LuaLaTeX用）
+\usepackage[paperwidth=182mm, paperheight=128mm, top=12mm, headsep=3mm, left=8mm, right=8mm, bottom=12mm, footskip=6mm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
 
+% ヘッダー・フッターの設定
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{black!80} 語彙・表現（敬語・慣用句）}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\scriptsize\color{black!70} \thepage\ / \pageref{LastPage}}
+
+\renewcommand{\arraystretch}{1.35} % 日本語が見やすいよう行間を少し広めに設定
+\setlength{\tabcolsep}{4pt}
+
+% 日本語用コマンド：\wordjp{語句}{読み方・分類} と \phrase{語句のみ}
+\newcommand{\wordjp}[2]{\textbf{#1}\newline{\scriptsize\normalfont\color{black!75}#2}}
+\newcommand{\phrase}[1]{\textbf{#1}}
+
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% 用紙幅（182mm - 左右余白16mm = 166mm）に合わせたテーブル環境
+\newenvironment{phrasetable}{%
+  \footnotesize
+  \longtable{@{} R{40mm} R{58mm} R{60mm} @{}}
+    \toprule
+    表現・語句 & 意味・用法 & 例文 \\
+    \midrule
+    \endfirsthead
+    \toprule
+    表現・語句 & 意味・用法 & 例文 \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+}{%
+  \endlongtable
+}
+
+\begin{document}
+
+\begin{phrasetable}
+\input{meet.tex}
+
+\end{phrasetable}
+
+
+\end{document}
